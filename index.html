@@ -286,8 +286,8 @@ function angSep(az1, alt1, az2, alt2){
 // ---------- map ----------
 const map = L.map('map', { zoomControl:false }).setView([S.cam[0], S.cam[1]], 15);
 L.control.zoom({ position:'bottomright' }).addTo(map);
-L.tileLayer('https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png', { maxZoom:20, attribution:'© 地政總署 Lands Department' }).addTo(map);
-L.tileLayer('https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png', { maxZoom:20 }).addTo(map);
+L.tileLayer('https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png', { maxZoom:20, attribution:'© 地政總署 Lands Department' }).addTo(map);
+L.tileLayer('https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/WGS84/{z}/{x}/{y}.png', { maxZoom:20 }).addTo(map);
 const icon = t => L.divIcon({ html:`<div style="font-size:24px; transform:translate(-8px,-14px)">${t}</div>`, className:'' });
 const camM = L.marker(S.cam, { icon:icon('📷'), draggable:true }).addTo(map);
 const tgtM = L.marker(S.tgt, { icon:icon('🎯'), draggable:true }).addTo(map);
@@ -875,7 +875,7 @@ function makeTerrain(){
     } });
 }
 function make3D(el){
-  const imagery=new Cesium.UrlTemplateImageryProvider({ url:'https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png',
+  const imagery=new Cesium.UrlTemplateImageryProvider({ url:'https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png',
     minimumLevel:10, maximumLevel:19, rectangle:Cesium.Rectangle.fromDegrees(...HK_BOX), credit:'© 地政總署 Lands Department' });
   const v=new Cesium.Viewer(el, { baseLayer:new Cesium.ImageryLayer(imagery), terrainProvider:makeTerrain(),
     animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
